@@ -15,12 +15,14 @@ import static org.hamcrest.Matchers.*;
 public class LoginAPITest {
 @Test
     public void loginAPITest() throws IOException {
+    System.out.println("---------->"+System.getProperty("env"));
 
    // ConfigManager config = new ConfigManager();
         UserCredentials userCredentials = new UserCredentials("iamfd", "password");
     Response response = RestAssured.given()
 
             .baseUri(ConfigManager.getProperty("BASE_URI"))
+
             .contentType(ContentType.JSON)
             .accept(ContentType.JSON)
             .body(userCredentials)
