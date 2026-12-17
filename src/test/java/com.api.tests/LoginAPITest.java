@@ -1,21 +1,26 @@
 package com.api.tests;
 
 import com.api.pojos.UserCredentials;
+import com.api.utils.ConfigManager;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
+
+import java.io.IOException;
 
 import static org.hamcrest.Matchers.*;
 
 
 public class LoginAPITest {
 @Test
-    public void loginAPITest() {
+    public void loginAPITest() throws IOException {
 
+   // ConfigManager config = new ConfigManager();
         UserCredentials userCredentials = new UserCredentials("iamfd", "password");
     Response response = RestAssured.given()
-            .baseUri("http://64.227.160.186:9000/v1")
+
+            .baseUri(ConfigManager.getProperty("BASE_URI"))
             .contentType(ContentType.JSON)
             .accept(ContentType.JSON)
             .body(userCredentials)
