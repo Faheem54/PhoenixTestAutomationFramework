@@ -13,8 +13,7 @@ import org.hamcrest.Matchers;
 
 import com.api.Constants.Role;
 
-
-public class MasterAPI {
+public class MasterAPITest {
 
     @Test
     public void verifyMasterAPIResponse() {
@@ -40,9 +39,9 @@ public class MasterAPI {
                 .body("data", Matchers.notNullValue())
                 .body("data", Matchers.hasKey("mst_oem"))
                 .body("data.mst_oem.size", Matchers.greaterThan(0))
-.body(JsonSchemaValidator.matchesJsonSchemaInClasspath(
+                .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(
                         "response-schema/MasterAPIResponseSchema.json"))
-                                  .extract().response();
+                .extract().response();
 
         System.out.println("STEP 3: API response received");
     }
