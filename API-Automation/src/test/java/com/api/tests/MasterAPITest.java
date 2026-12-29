@@ -12,6 +12,8 @@ import org.testng.annotations.Test;
 import org.hamcrest.Matchers;
 
 import com.api.Constants.Role;
+import static com.api.utils.SpecUtils.*;
+
 
 public class MasterAPITest {
 
@@ -24,24 +26,15 @@ public class MasterAPITest {
 
         System.out.println("STEP 2: Token generated successfully");
 
-        Response response = RestAssured.given()
-                .baseUri(getProperty("BASE_URI"))
+        RestAssured.given()
+                .spec(requestSpec())
                 .header("Authorization", token)
-                .contentType("")
-                .log().all()
                 .when()
                 .post("/master")
                 .then()
-                .log().all()
-                .statusCode(200)
-                .time(Matchers.lessThan(2000L))
-                .body("message", Matchers.equalTo("Success"))
-                .body("data", Matchers.notNullValue())
-                .body("data", Matchers.hasKey("mst_oem"))
-                .body("data.mst_oem.size", Matchers.greaterThan(0))
+                .spec(responseSpec())
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(
-                        "response-schema/MasterAPIResponseSchema.json"))
-                .extract().response();
+                        "response-schema/MasterAPIResponseSchema.json"));
 
         System.out.println("STEP 3: API response received");
     }

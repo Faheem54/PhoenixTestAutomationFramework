@@ -1,39 +1,31 @@
 package com.api.tests;
+
 import com.api.pojos.UserCredentials;
-import com.api.utils.ConfigManager;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
-import io.restassured.response.Response;
+import com.api.utils.SpecUtils;
 import org.testng.annotations.Test;
 
-import java.io.IOException;
-
-import static org.hamcrest.Matchers.*;
-
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
 
 public class LoginAPITest {
-@Test
-    public void loginAPITest() throws IOException {
-    System.out.println("---------->"+System.getProperty("env"));
 
-   // ConfigManager config = new ConfigManager();
-        UserCredentials userCredentials = new UserCredentials("iamfd", "password");
-    Response response = RestAssured.given()
+    @Test
+    public void loginAPITest() {
 
-            .baseUri(ConfigManager.getProperty("BASE_URI"))
-            .contentType(ContentType.JSON)
-            .accept(ContentType.JSON)
-            .body(userCredentials)
-            .log().all()
-            .when()
-            .post("/login")
-            .then()
-            .log().all()
-            .statusCode(200)
-            .body("message", equalTo("Success"))
-            .extract()
-            .response();
+        System.out.println("Environment: " + System.getProperty("env"));
 
+        UserCredentials userCredentials =
+                new UserCredentials("iamfd", "password");
 
+        given()
+                .spec(SpecUtils.requestSpec())
+                .body(userCredentials)
+                .when()
+                .post("/login")
+                .then()
+                .spec(SpecUtils.responseSpec())
+                // .log().all()
+                // .statusCode(200)
+                .body("message", equalTo("Success"));
     }
 }

@@ -11,6 +11,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
+import static com.api.utils.SpecUtils.*;
 
 import org.hamcrest.Matchers;
 
@@ -20,16 +21,13 @@ public class CountAPITest {
     public void verifyCountAPIResponse() {
 
         given()
-                .baseUri(ConfigManager.getProperty("BASE_URI"))
-                .and()
+                .spec(requestSpec())
+                
                 .header("Authorization", AuthTokenProvider.getToken(Role.FD))
                 .when()
                 .get("/dashboard/count")
                 .then()
-                .log().all()
-                .statusCode(200)
-                .body("message", equalTo("Success"))
-                .time(Matchers.lessThan(1000L))
+                .spec(responseSpec())
                 .body("data.size()", Matchers.greaterThan(0))
                 .body("data.count",
                         Matchers.everyItem(Matchers.greaterThanOrEqualTo(0)))
